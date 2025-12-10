@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Food Waste Management</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Food Waste Management</h1>
+        <p>Get in Touch With Us</p>
+    </header>
+
+    <main>
+        <div class="contact-container">
+            <div class="contact-header">
+                <h2>Contact Information</h2>
+                <p>We're committed to helping you reduce food waste and build a sustainable future. Reach out to us with any questions, inquiries, or feedback.</p>
+            </div>
+
+            <div class="contact-content">
+                <!-- Contact Information Cards -->
+                <div class="contact-info-section">
+                    <div class="info-card">
+                        <div class="info-icon">📧</div>
+                        <h3>Email Address</h3>
+                        <p><a 
+                            href="mailto:vipulkayate@gmail.com?subject=Food%20Share%20Inquiry"
+                            >foodshare@gmail.com</a></p>
+
+                        <p class="info-description">Send us your inquiries, feedback, or partnership proposals. We typically respond within 24 business hours.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">📱</div>
+                        <h3>Phone Number</h3>
+                        <p><a href="tel:+917566123456">+91-756-612-3456</a></p>
+                        <p class="info-description">Available Monday to Friday, 9:00 AM - 6:00 PM IST. For urgent matters, please call during business hours.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <h3>Address</h3>
+                        <p>Warangal, Telangana<br>India</p>
+                        <p class="info-description">Visit us for in-person consultations and to learn more about our initiatives in your area.</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <h3>Send Us a Message</h3>
+                    <form class="contact-form" method="POST" action="#contact-form">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required placeholder="What is this regarding?">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="6" required placeholder="Please provide detailed information about your inquiry..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Important Points Section -->
+            <div class="important-points-section">
+                <h2>Why Contact Us?</h2>
+                <div class="points-grid">
+                    <div class="point-card">
+                        <div class="point-number">1</div>
+                        <h4>Expert Guidance</h4>
+                        <p>Get professional advice on implementing food waste management strategies tailored to your needs.</p>
+                    </div>
+
+                    <div class="point-card">
+                        <div class="point-number">2</div>
+                        <h4>Partnership Opportunities</h4>
+                        <p>Explore collaboration opportunities with our organization to amplify your food waste reduction efforts.</p>
+                    </div>
+
+                    <div class="point-card">
+                        <div class="point-number">3</div>
+                        <h4>Community Engagement</h4>
+                        <p>Join our growing community of individuals and organizations committed to sustainability.</p>
+                    </div>
+
+                    <div class="point-card">
+                        <div class="point-number">4</div>
+                        <h4>Program Registration</h4>
+                        <p>Register for our training programs, workshops, and awareness campaigns in your area.</p>
+                    </div>
+
+                    <div class="point-card">
+                        <div class="point-number">5</div>
+                        <h4>Volunteer Opportunities</h4>
+                        <p>Become part of our team and contribute to reducing food waste in your community.</p>
+                    </div>
+
+                    <div class="point-card">
+                        <div class="point-number">6</div>
+                        <h4>Feedback & Suggestions</h4>
+                        <p>Share your feedback and suggestions to help us improve our services and reach more people.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operating Hours -->
+            <div class="operating-hours">
+                <h3>Operating Hours</h3>
+                <div class="hours-grid">
+                    <div class="hours-item">
+                        <span class="day">Monday - Friday:</span>
+                        <span class="time">9:00 AM - 6:00 PM IST</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="day">Saturday:</span>
+                        <span class="time">10:00 AM - 2:00 PM IST</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="day">Sunday & Holidays:</span>
+                        <span class="time">Closed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

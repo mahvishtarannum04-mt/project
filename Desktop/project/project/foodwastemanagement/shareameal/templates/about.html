@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Food Waste Management</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .about-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 50px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-container h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        .intro-section {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro-section p {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .components-section {
+            margin-top: 40px;
+        }
+
+        .component-item {
+            background: #f8f9ff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #764ba2;
+            transition: all 0.3s ease;
+        }
+
+        .component-item:hover {
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .component-item h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .component-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .component-item li {
+            padding: 8px 0;
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .component-item li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .nested-list {
+            margin-top: 15px;
+            margin-left: 20px;
+        }
+
+        .nested-list li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .component-item strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                margin: 20px;
+                padding: 25px;
+            }
+
+            .about-container h2 {
+                font-size: 1.6em;
+            }
+
+            .component-item {
+                padding: 20px;
+            }
+
+            .component-item h3 {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Food Waste Management</h1>
+        <p>Building a Sustainable Future Through Responsible Food Waste Management</p>
+    </header>
+
+    <main>
+        <div class="about-container">
+            <h2>About Our Initiative</h2>
+
+            <div class="intro-section">
+                <p><strong>What is a Food Waste Management System?</strong><br><br>
+                A food waste management system is a comprehensive and coordinated framework designed to prevent, handle, recycle, and repurpose food waste throughout all stages of the food supply chain. This includes production, processing, distribution, retail, and consumption phases, ensuring minimal environmental impact and maximum resource utilization.</p>
+            </div>
+
+            <div class="components-section">
+                <h3 style="color: #667eea; font-size: 1.8em; margin-bottom: 25px;">Core Components</h3>
+
+                <div class="component-item">
+                    <h3>1. Food Waste Prevention</h3>
+                    <ul>
+                        <li>Optimizing inventory management systems</li>
+                        <li>Implementing awareness campaigns to reduce over-purchasing</li>
+                        <li>Providing training programs for food service professionals</li>
+                        <li>Enhancing shelf-life through advanced packaging solutions</li>
+                    </ul>
+                </div>
+
+                <div class="component-item">
+                    <h3>2. Food Recovery and Redistribution</h3>
+                    <ul>
+                        <li>Facilitating donation of surplus edible food to shelters and food banks</li>
+                        <li>Establishing partnerships with NGOs and food rescue organizations</li>
+                        <li>Creating sustainable supply chains for food recovery</li>
+                    </ul>
+                </div>
+
+                <div class="component-item">
+                    <h3>3. Collection and Segregation</h3>
+                    <ul>
+                        <li>Implementing dedicated bins for organic waste separation</li>
+                        <li>Deploying smart waste bins with IoT sensors for real-time monitoring</li>
+                        <li>Promoting source segregation at homes, restaurants, and industrial facilities</li>
+                    </ul>
+                </div>
+
+                <div class="component-item">
+                    <h3>4. Advanced Treatment Methods</h3>
+                    <ul>
+                        <li><strong>Composting</strong>
+                            <ul class="nested-list">
+                                <li>Converts food scraps into nutrient-rich organic fertilizer</li>
+                                <li>Available in backyard-scale and industrial-scale operations</li>
+                            </ul>
+                        </li>
+                        <li><strong>Anaerobic Digestion</strong>
+                            <ul class="nested-list">
+                                <li>Utilizes microorganisms to break down waste in oxygen-free environment</li>
+                                <li>Produces biogas for energy generation and digestate for fertilization</li>
+                            </ul>
+                        </li>
+                        <li><strong>Vermicomposting</strong>
+                            <ul class="nested-list">
+                                <li>Employs earthworms to produce premium nutrient-rich soil amendments</li>
+                            </ul>
+                        </li>
+                        <li><strong>Biochar Production</strong>
+                            <ul class="nested-list">
+                                <li>Transforms food waste into charcoal-like material for soil enhancement</li>
+                            </ul>
+                        </li>
+                        <li><strong>Waste-to-Energy Technology</strong>
+                            <ul class="nested-list">
+                                <li>Converts waste through incineration and other methods to generate electricity and heat</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

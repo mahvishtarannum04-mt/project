@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee - Donations Dashboard</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+        .dashboard-container h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+        tr:hover {
+            background: #f8f9ff;
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-accepted {
+            background: #d4edda;
+            color: #155724;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-collected {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .no-donations {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.1em;
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.3s ease-out;
+        }
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        .modal-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 1.5em;
+        }
+        .close-btn {
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-btn:hover {
+            color: #000;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+        .modal-actions button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+        .eta-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Food Waste Management</h1>
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">FWM</div>
+            <ul class="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                <li><a href="{% url 'tips' %}" class="nav-link">Tips</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'donate' %}" class="nav-link donate-btn">Donate</a></li>
+                    {% if is_developer %}<li><a href="{% url 'employee_donations' %}" class="nav-link">Dashboard</a></li>{% endif %}
+                    <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'register' %}" class="nav-link register-btn">Register</a></li>
+                    <li><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="dashboard-container">
+            <h2>Submitted Donations</h2>
+            {% if donations %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Donor Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Contact Email</th>
+                            <th>Contact Phone</th>
+                            <th>Food Items</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for d in donations %}
+                        <tr>
+                            <td>{% if d.donor and d.donor.user %}{{ d.donor.user.get_full_name|default:d.donor.user.username }}{% else %}Unknown{% endif %}</td>
+                            <td>{% if d.donor and d.donor.user and d.donor.user.email %}<a href="mailto:{{ d.donor.user.email }}">{{ d.donor.user.email }}</a>{% else %}--{% endif %}</td>
+                            <td>{% if d.donor and d.donor.phone %}{{ d.donor.phone }}{% else %}--{% endif %}</td>
+                            <td>{% if d.contact_email %}<a href="mailto:{{ d.contact_email }}">{{ d.contact_email }}</a>{% else %}--{% endif %}</td>
+                            <td>{% if d.contact_phone %}{{ d.contact_phone }}{% else %}--{% endif %}</td>
+                            <td>
+                                {% if d.food_items.all %}
+                                    <ul style="margin: 0; padding-left: 20px;">
+                                    {% for item in d.food_items.all %}
+                                        <li>
+                                            <strong>{{ item.food_type }}</strong>
+                                            ({{ item.get_category_display }}) - Qty: {{ item.quantity }}
+                                        </li>
+                                    {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    --
+                                {% endif %}
+                            </td>
+                            <td>{{ d.address|default:"Not provided" }}</td>
+                            <td>
+                                <span class="status-{{ d.status }}">{{ d.status }}</span>
+                            </td>
+                            <td>{{ d.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                <div style="display:flex; gap:8px; align-items:center;">
+                                {% if d.status == 'pending' and is_developer %}
+                                    <button type="button" class="register-btn accept-btn" data-donation-id="{{ d.id }}">Accept</button>
+                                {% endif %}
+
+                                {% if d.donor and is_developer %}
+                                    <form method="post" action="{% url 'delete_donor' d.donor.id %}" onsubmit="return confirm('Delete this donor and all associated data?');" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="add-food-btn" style="background: linear-gradient(135deg,#e74c3c 0%,#c0392b 100%);">Delete Donor</button>
+                                    </form>
+                                {% endif %}
+                                {% if d.status == 'accepted' and is_developer %}
+                                    <form method="post" action="{% url 'mark_collected' d.id %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="add-food-btn">Mark Collected</button>
+                                    </form>
+                                {% endif %}
+                                {% if d.status == 'pending' and is_developer %}
+                                    {# Actions already rendered above for pending donations by developers #}
+                                {% elif d.donor and is_developer %}
+                                    {# Delete donor action already rendered above for developers #}
+                                {% else %}
+                                    &mdash;
+                                {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-donations">
+                    <p>No donations have been submitted yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Food Waste Management. All rights reserved.</p>
+    </footer>
+
+    <!-- Acceptance Message Modal -->
+    <div id="acceptanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Accept Donation</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="acceptanceForm" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="acceptanceMessage">Message to Donor:</label>
+                    <textarea id="acceptanceMessage" name="acceptance_message" placeholder="e.g., We have accepted your donation. Our team will be there in 30 minutes to collect it." required></textarea>
+                    <small style="color: #666; margin-top: 5px; display: block;">This message will be sent to the donor via email and shown on their dashboard.</small>
+                </div>
+                <div class="form-group">
+                    <div class="eta-group">
+                        <div>
+                            <label for="etaMinutes">ETA (in minutes):</label>
+                            <input type="number" id="etaMinutes" name="eta_minutes" placeholder="e.g., 30" min="1" required>
+                        </div>
+                        <div>
+                            <label>&nbsp;</label>
+                            <div style="padding: 12px; background: #f0f0f0; border-radius: 6px; text-align: center; color: #666;">
+                                <span id="etaDisplay">30 minutes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-actions button btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-submit">Accept & Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentDonationId = null;
+
+        // Open modal with accept button
+        document.querySelectorAll('.accept-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentDonationId = this.dataset.donationId;
+                document.getElementById('acceptanceForm').action = `/accept_donation/${currentDonationId}/`;
+                document.getElementById('acceptanceModal').style.display = 'block';
+            });
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('acceptanceModal').style.display = 'none';
+            document.getElementById('acceptanceForm').reset();
+        }
+
+        // Update ETA display in real-time
+        document.getElementById('etaMinutes').addEventListener('change', function() {
+            const minutes = this.value;
+            if (minutes) {
+                document.getElementById('etaDisplay').textContent = minutes + ' minute' + (minutes != 1 ? 's' : '');
+            }
+        });
+
+        // Set default value for ETA display
+        document.getElementById('etaDisplay').textContent = '30 minutes';
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('acceptanceModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

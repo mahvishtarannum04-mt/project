@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank you - Food Waste Management</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .thank-you-container {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 50px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .thank-you-container h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .thank-you-container p {
+            color: #666;
+            font-size: 1.1em;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        .thank-you-container a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .thank-you-container a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Food Waste Management</h1>
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">FWM</div>
+            <ul class="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                <li><a href="{% url 'tips' %}" class="nav-link">Tips</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'donate' %}" class="nav-link donate-btn">Donate</a></li>
+                    {% if is_developer or is_employee %}
+                        <li><a href="{% url 'employee_donations' %}" class="nav-link">Dashboard</a></li>
+                    {% else %}
+                        <li><a href="{% url 'employee_login' %}" class="nav-link">Dashboard</a></li>
+                    {% endif %}
+                    <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'employee_login' %}" class="nav-link">Dashboard</a></li>
+                    <li><a href="{% url 'register' %}" class="nav-link register-btn">Register</a></li>
+                    <li><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="thank-you-container">
+            <h2>Thank you for your donation!</h2>
+            <p>Your donation has been successfully submitted.</p>
+            <p>Our team has been notified and will contact you if necessary to arrange for pickup.</p>
+            <a href="{% url 'home' %}">Return to home</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Food Waste Management. All rights reserved.</p>
+    </footer>
+</body>
+</html>
